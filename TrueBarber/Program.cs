@@ -2,7 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 using TrueBarber.Data;
+using TrueBarber.Interfaces;
 using TrueBarber.Models;
+using TrueBarber.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +29,14 @@ builder.Services.AddIdentityCore<User>(options =>
 .AddEntityFrameworkStores<AppDbContext>()
 .AddSignInManager();
 
+builder.Services.AddAuthentication(
+    IdentityConstants.ApplicationScheme
+)
+.AddIdentityCookies();
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 var app = builder.Build();
 

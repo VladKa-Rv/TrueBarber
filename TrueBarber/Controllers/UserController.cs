@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TrueBarber.Data;
+using TrueBarber.DTOs;
+using TrueBarber.Interfaces;
+using TrueBarber.Services;
 
 namespace TrueBarber.Controllers
 {
@@ -8,15 +11,24 @@ namespace TrueBarber.Controllers
     [Route("api/[controller]")]
     public class UserController : ControllerBase
     {
-        private readonly AppDbContext _context;
-        public UserController(AppDbContext context)
+        private readonly IAuthService authService;
+        public UserController(IAuthService _authService)
         {
-            _context = context;
+            authService = _authService;
         }
+
         [HttpGet]
-        public async Task<IActionResult> Create()
+        public async Task<IActionResult> GetUsers()
         {
-            var users = await _context.Users.ToListAsync();
+           var users = await authService.GetAllUsers();
+            return Ok(users);
+        }
+
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] RegistrationDto registrationDto)
+        {
+            var users = await authService.Registration(registrationDto);
             return Ok(users);
         }
     }
