@@ -29,7 +29,12 @@ namespace TrueBarber.Controllers
         public async Task<IActionResult> Create([FromBody] RegistrationDto registrationDto)
         {
             var users = await authService.Registration(registrationDto);
-            return Ok(users);
+
+            if (!users.Succeeded)
+            {
+                return BadRequest(users.Errors);
+            }
+            return Ok("users registered successfully");
         }
     }
 }

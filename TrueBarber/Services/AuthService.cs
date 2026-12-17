@@ -20,9 +20,21 @@ namespace TrueBarber.Services
             throw new NotImplementedException();
         }
 
-        public async Task<List<User>> GetAllUsers()
+        public async Task<List<ViewUserDto>> GetAllUsers()
         {
-            return await _userManager.Users.ToListAsync();
+           var users = await _userManager.Users
+                .Select(u => new ViewUserDto
+                {
+                    FirstName = u.FirstName,
+                    LastName = u.LastName,
+                    Email = u.Email,
+                    PhoneNumber = u.PhoneNumber,
+                    CreatedAt = u.CreatedAt,
+                    Password = u.PasswordHash,
+                    Id = u.Id,
+                })
+                .ToListAsync();
+            return users;
         }
 
         public Task<User> GetUserByEmail()
@@ -41,7 +53,7 @@ namespace TrueBarber.Services
         }
 
 
-        public async Task<List<string>> Registration(RegistrationDto registrationDto)
+        public async Task<IdentityResult> Registration(RegistrationDto registrationDto)
         {
             var user = new User
             {
@@ -51,21 +63,7 @@ namespace TrueBarber.Services
                 UserName = registrationDto.Email,
                 PhoneNumber = registrationDto.PhoneNumber
             };
-            var result = await _userManager.CreateAsync(user, registrationDto.Password);
-
-            if (!result.Succeeded)
-            {
-                return result.Errors
-                    .Select(e => e.Description)
-                    .ToList();
-            }
-
-            return new List<string> { "User registered successfully." };
-
-
-
-
-
+            return await _userManager.CreateAsync(user, registrationDto.Password);
         }
 
         public Task<User> UpdateUser()
