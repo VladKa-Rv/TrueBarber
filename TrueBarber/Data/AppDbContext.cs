@@ -1,20 +1,21 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TrueBarber.Models;
 
-namespace TrueBarber.Data
+namespace TrueBarber.Data;
+
+public class AppDbContext : IdentityUserContext<User>
 {
-    public class AppDbContext : DbContext
+    public AppDbContext(
+        DbContextOptions<AppDbContext> options
+    ) : base(options)
     {
-        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
-        {
 
-        }
-
-        public DbSet<User> Users { get; set; }
-        public DbSet<Role> Roles { get; set; }
-        public DbSet<Owner> Owners { get; set; }
-        public DbSet<Barber> Barbers { get; set; }
-        public DbSet<Barbershop> Barbershops { get; set; }
-        public DbSet<Service> Services { get; set; }
     }
+
+    public DbSet<Barber> Barbers => Set<Barber>();
+
+    public DbSet<Barbershop> Barbershops => Set<Barbershop>();
+
+    public DbSet<Service> Services => Set<Service>();
 }

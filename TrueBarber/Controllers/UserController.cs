@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using TrueBarber.Data;
 
 namespace TrueBarber.Controllers
 {
@@ -6,16 +8,16 @@ namespace TrueBarber.Controllers
     [Route("api/[controller]")]
     public class UserController : ControllerBase
     {
-        [HttpGet]
-        public IActionResult GetUser()
+        private readonly AppDbContext _context;
+        public UserController(AppDbContext context)
         {
-            // Logic to retrieve user information
-            return Ok(new
-            {
-                Id = 1,
-                Name = "John Doe",
-                Email = "john.doe@example.com",
-            });
+            _context = context;
+        }
+        [HttpGet]
+        public async Task<IActionResult> Create()
+        {
+            var users = await _context.Users.ToListAsync();
+            return Ok(users);
         }
     }
 }
