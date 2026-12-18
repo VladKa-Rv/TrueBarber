@@ -39,6 +39,15 @@ namespace TrueBarber.Controllers
             return Ok("users registered successfully");
         }
 
-
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginDTO loginDto)
+        {
+            var user = await authService.Login(loginDto);
+            if (user == null)
+            {
+                return Unauthorized("Invalid email or password.");
+            }
+            return Ok(user);
+        }
     }
 }

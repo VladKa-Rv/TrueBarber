@@ -12,9 +12,12 @@ namespace TrueBarber.Services
     {
         private readonly UserManager<User> _userManager;
 
-        public AuthService(UserManager<User> userManager)
+        private readonly SignInManager<User> _signInManager;
+
+        public AuthService(UserManager<User> userManager, SignInManager<User> signInManager)
         {
             _userManager = userManager;
+            _signInManager = signInManager;
         }
 
         public Task<User> DeleteUser()
@@ -72,6 +75,18 @@ namespace TrueBarber.Services
             return IdentityResult.Failed(new IdentityError { Description = "UpdateUser method is not implemented yet." });
         }
 
-        public
+        public async Task<SignInResult?> Login(LoginDTO loginDto)
+        {
+            var user = await _userManager.FindByEmailAsync(loginDto.Email);
+            
+            if (user == null)
+            {
+                return null;
+            }
+            var result = await _signInManager.PasswordSignInAsync(user, loginDto.Password, false, false);
+            
+
+            return result;
+        }
     }
-}
+}   

@@ -13,6 +13,7 @@ namespace TrueBarber.Interfaces
         Task<IdentityResult?>UpdateUser(UpdateUserDto dto);
         Task<User> DeleteUser();
         Task<List<ViewUserDto>> GetAllUsers();
+        Task<SignInResult?> Login(LoginDTO loginDto);
 
     }
 }
