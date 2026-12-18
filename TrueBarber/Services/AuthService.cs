@@ -3,6 +3,8 @@ using TrueBarber.DTOs;
 using TrueBarber.Interfaces;
 using TrueBarber.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata.Ecma335;
+using System.Security.Claims;
 
 namespace TrueBarber.Services
 {
@@ -29,20 +31,19 @@ namespace TrueBarber.Services
                     LastName = u.LastName,
                     Email = u.Email,
                     PhoneNumber = u.PhoneNumber,
-                    CreatedAt = u.CreatedAt,
-                    Password = u.PasswordHash,
+                    CreatedAt = DateOnly.FromDateTime(u.CreatedAt),
                     Id = u.Id,
                 })
                 .ToListAsync();
             return users;
         }
 
-        public Task<User> GetUserByEmail()
+        public Task<User> GetUserByEmail(UpdateUserDto dto)
         {
             throw new NotImplementedException();
         }
 
-        public Task<User> GetUserById()
+        public Task<User> GetUserById(UpdateUserDto dto)
         {
             throw new NotImplementedException();
         }
@@ -53,7 +54,7 @@ namespace TrueBarber.Services
         }
 
 
-        public async Task<IdentityResult> Registration(RegistrationDto registrationDto)
+        public async Task<IdentityResult> RegisterAsync(RegistrationDto registrationDto)
         {
             var user = new User
             {
@@ -66,9 +67,11 @@ namespace TrueBarber.Services
             return await _userManager.CreateAsync(user, registrationDto.Password);
         }
 
-        public Task<User> UpdateUser()
+        public async Task<IdentityResult?> UpdateUser(UpdateUserDto dto)
         {
-            throw new NotImplementedException();
+            return IdentityResult.Failed(new IdentityError { Description = "UpdateUser method is not implemented yet." });
         }
+
+        public
     }
 }

@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 using TrueBarber.Data;
 using TrueBarber.DTOs;
 using TrueBarber.Interfaces;
@@ -28,7 +30,7 @@ namespace TrueBarber.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] RegistrationDto registrationDto)
         {
-            var users = await authService.Registration(registrationDto);
+            var users = await authService.RegisterAsync(registrationDto);
 
             if (!users.Succeeded)
             {
@@ -36,5 +38,7 @@ namespace TrueBarber.Controllers
             }
             return Ok("users registered successfully");
         }
+
+
     }
 }
