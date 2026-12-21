@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using TrueBarber.DTOs;
 using TrueBarber.Interfaces;
 using TrueBarber.Models;
 using Microsoft.EntityFrameworkCore;
+using TrueBarber.DTOs.AccountDTOs;
+using TrueBarber.DTOs.UserDTOs;
 
 namespace TrueBarber.Services
 {
@@ -89,6 +90,17 @@ namespace TrueBarber.Services
                 );
            
             return result;
+        }
+
+        public async Task<IdentityResult> Logout(string userId)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null)
+            {
+                return IdentityResult.Failed(new IdentityError { Description = "User not found." });
+            }
+            await _signInManager.SignOutAsync();
+            return IdentityResult.Success;
         }
     }
 }   

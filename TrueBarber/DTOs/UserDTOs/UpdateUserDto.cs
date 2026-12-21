@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TrueBarber.DTOs
+namespace TrueBarber.DTOs.UserDTOs
 {
     public class UpdateUserDto
     {

@@ -1,4 +1,4 @@
-﻿namespace TrueBarber.DTOs
+﻿namespace TrueBarber.DTOs.UserDTOs
 {
     public class ViewUserDto
     {

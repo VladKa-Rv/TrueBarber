@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TrueBarber.DTOs
+namespace TrueBarber.DTOs.AccountDTOs
 {
     public class LoginDTO
     {

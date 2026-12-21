@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using TrueBarber.DTOs;
+using TrueBarber.DTOs.AccountDTOs;
+using TrueBarber.DTOs.UserDTOs;
 using TrueBarber.Models;
 
 namespace TrueBarber.Interfaces
@@ -13,6 +14,7 @@ namespace TrueBarber.Interfaces
         Task<IdentityResult?>UpdateUser(string userId, UpdateUserDto dto);
         Task<User> DeleteUser();
         Task<List<ViewUserDto>> GetAllUsers();
+        Task<IdentityResult> Logout(string userId);
 
     }
 }

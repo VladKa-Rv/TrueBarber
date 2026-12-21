@@ -3,7 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using TrueBarber.Data;
-using TrueBarber.DTOs;
+using TrueBarber.DTOs.AccountDTOs;
+using TrueBarber.DTOs.UserDTOs;
 using TrueBarber.Interfaces;
 using TrueBarber.Services;
 
@@ -78,6 +79,27 @@ namespace TrueBarber.Controllers
                 return BadRequest(result.Errors);
             }
             return Ok("User updated successfully");
+        }
+
+        [Authorize]
+        [HttpPost("logout")]
+        public async Task<IActionResult> Logout()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                return Unauthorized(new
+                {
+                    Message = "User not authenticated"
+                });
+            }
+
+            var result = await authService.Logout(userId);
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors);
+            }
+            return Ok("User logged out successfully");
         }
     }
 }
