@@ -40,14 +40,44 @@ namespace TrueBarber.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginDTO loginDto)
+        public async Task<IActionResult> Login(LoginDTO dto)
         {
-            var user = await authService.Login(loginDto);
-            if (user == null)
+            var result = await authService.Login(dto);
+
+            if (!result.Succeeded)
             {
-                return Unauthorized("Invalid email or password.");
+                return Unauthorized(new
+                {
+                    Message = "Invalid email or password"
+                });
             }
-            return Ok(user);
+
+            return Ok(new
+            {
+                Message = "Login successful"
+            });
+        }
+
+
+        [Authorize]
+        [HttpPut]
+        public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDto dto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                return Unauthorized(new
+                {
+                    Message = "User not authenticated"
+                });
+            }
+
+            var result = await authService.UpdateUser(userId, dto);
+            if (!result.Succeeded)
+            {
+                return BadRequest(result.Errors);
+            }
+            return Ok("User updated successfully");
         }
     }
 }

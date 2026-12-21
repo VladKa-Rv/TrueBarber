@@ -9,8 +9,6 @@ namespace TrueBarber.DTOs
 
         [Required]
         public string LastName { get; set; } = string.Empty;
-        [Required]
-        [Phone]
-        public string PhoneNumber { get; set; } = string.Empty;
+        
     }
 }

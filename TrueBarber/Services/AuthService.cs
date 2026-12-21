@@ -3,17 +3,13 @@ using TrueBarber.DTOs;
 using TrueBarber.Interfaces;
 using TrueBarber.Models;
 using Microsoft.EntityFrameworkCore;
-using System.Reflection.Metadata.Ecma335;
-using System.Security.Claims;
 
 namespace TrueBarber.Services
 {
     public class AuthService : IAuthService
     {
         private readonly UserManager<User> _userManager;
-
-        private readonly SignInManager<User> _signInManager;
-
+        private readonly SignInManager<User> _signInManager; 
         public AuthService(UserManager<User> userManager, SignInManager<User> signInManager)
         {
             _userManager = userManager;
@@ -27,17 +23,17 @@ namespace TrueBarber.Services
 
         public async Task<List<ViewUserDto>> GetAllUsers()
         {
-           var users = await _userManager.Users
-                .Select(u => new ViewUserDto
-                {
-                    FirstName = u.FirstName,
-                    LastName = u.LastName,
-                    Email = u.Email,
-                    PhoneNumber = u.PhoneNumber,
-                    CreatedAt = DateOnly.FromDateTime(u.CreatedAt),
-                    Id = u.Id,
-                })
-                .ToListAsync();
+            var users = await _userManager.Users
+                 .Select(u => new ViewUserDto
+                 {
+                     FirstName = u.FirstName,
+                     LastName = u.LastName,
+                     Email = u.Email,
+                     PhoneNumber = u.PhoneNumber,
+                     CreatedAt = DateOnly.FromDateTime(u.CreatedAt),
+                     Id = u.Id,
+                 })
+                 .ToListAsync();
             return users;
         }
 
@@ -50,12 +46,6 @@ namespace TrueBarber.Services
         {
             throw new NotImplementedException();
         }
-
-        public Task<User> Login()
-        {
-            throw new NotImplementedException();
-        }
-
 
         public async Task<IdentityResult> RegisterAsync(RegistrationDto registrationDto)
         {
@@ -70,22 +60,34 @@ namespace TrueBarber.Services
             return await _userManager.CreateAsync(user, registrationDto.Password);
         }
 
-        public async Task<IdentityResult?> UpdateUser(UpdateUserDto dto)
+        public async Task<IdentityResult?> UpdateUser(string userId, UpdateUserDto dto)
         {
-            return IdentityResult.Failed(new IdentityError { Description = "UpdateUser method is not implemented yet." });
-        }
-
-        public async Task<SignInResult?> Login(LoginDTO loginDto)
-        {
-            var user = await _userManager.FindByEmailAsync(loginDto.Email);
-            
+            var user = await _userManager.FindByIdAsync(userId);
             if (user == null)
             {
-                return null;
+                return IdentityResult.Failed(new IdentityError { Description = "User not found." });
             }
-            var result = await _signInManager.PasswordSignInAsync(user, loginDto.Password, false, false);
-            
+            user.FirstName = dto.FirstName;
+            user.LastName = dto.LastName;
 
+            return await _userManager.UpdateAsync(user);
+        }
+
+        public async Task<SignInResult> Login(LoginDTO loginDto)
+        {
+            var user = await _userManager.FindByEmailAsync(loginDto.Email);
+
+            if (user == null || !user.IsActive)
+            {
+                return SignInResult.Failed;
+            }
+            var result = await _signInManager.PasswordSignInAsync(
+                user,
+                loginDto.Password,
+                loginDto.RememberMe,
+                lockoutOnFailure: true
+                );
+           
             return result;
         }
     }
