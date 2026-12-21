@@ -85,21 +85,28 @@ namespace TrueBarber.Services
             var result = await _signInManager.PasswordSignInAsync(
                 user,
                 loginDto.Password,
-                loginDto.RememberMe,
+                isPersistent: loginDto.RememberMe,
                 lockoutOnFailure: true
                 );
            
             return result;
         }
 
-        public async Task<IdentityResult> Logout(string userId)
+        public async Task Logout()
         {
-            var user = await _userManager.FindByIdAsync(userId);
+             await _signInManager.SignOutAsync();
+        }
+
+        public async Task<IdentityResult> RestorePasswrod(RestorePasswordDto dto)
+        {
+            var user = await _userManager.FindByEmailAsync(dto.Email);
             if (user == null)
             {
                 return IdentityResult.Failed(new IdentityError { Description = "User not found." });
             }
-            await _signInManager.SignOutAsync();
+            await _userManager.RemovePasswordAsync(user);
+            await _userManager.AddPasswordAsync(user, dto.NewPassword);
+
             return IdentityResult.Success;
         }
     }

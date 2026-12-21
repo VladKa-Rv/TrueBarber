@@ -85,21 +85,19 @@ namespace TrueBarber.Controllers
         [HttpPost("logout")]
         public async Task<IActionResult> Logout()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null)
-            {
-                return Unauthorized(new
-                {
-                    Message = "User not authenticated"
-                });
-            }
+            await authService.Logout();
+            return Ok("User logged out successfully");
+        }
 
-            var result = await authService.Logout(userId);
+        [HttpPost("restore-password")]
+        public async Task<IActionResult> RestorePassword([FromBody] RestorePasswordDto dto)
+        {
+            var result = await authService.RestorePasswrod(dto);
             if (!result.Succeeded)
             {
                 return BadRequest(result.Errors);
             }
-            return Ok("User logged out successfully");
+            return Ok("Password restored successfully");
         }
     }
 }
