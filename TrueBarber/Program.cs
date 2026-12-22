@@ -36,6 +36,7 @@ builder.Services.AddAuthentication(
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddScoped<IBarbershopService, BarbershopService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 var app = builder.Build();

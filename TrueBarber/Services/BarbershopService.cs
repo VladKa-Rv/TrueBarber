@@ -1,0 +1,49 @@
+﻿using TrueBarber.Data;
+using TrueBarber.DTOs.Barbershop;
+using TrueBarber.Interfaces;
+using TrueBarber.Models;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace TrueBarber.Services
+{
+    public class BarbershopService : IBarbershopService
+    {
+        private readonly AppDbContext _context;
+        public BarbershopService(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<Barbershop> CreateBarbershopAsync(BarbershopRegistrationDTO barbershopDto, string userId)
+        {
+            var barbershop = new Barbershop
+            {
+                Name = barbershopDto.Name,
+                Address = barbershopDto.Address,
+                Phone = barbershopDto.Phone,
+                OwnerId = userId
+            };
+            _context.Barbershops.Add(barbershop);
+            await _context.SaveChangesAsync();
+            return barbershop;
+        }
+
+        public async Task<List<BarbershopViewDto>> GetAllBarbershopsAsync()
+        {
+           return await _context.Barbershops
+                .Select(b => new BarbershopViewDto
+                {
+                    Name = b.Name,
+                    Address = b.Address,
+                    Phone = b.Phone,
+                    Email = b.Email,
+                    LogoUrl = b.LogoUrl,
+                    OwnerLastName = b.Owner.LastName,
+                    OwnerName= b.Owner.FirstName,
+                })
+                .ToListAsync();
+
+        }
+    }
+}
