@@ -43,10 +43,37 @@ namespace TrueBarber.Services
                     Email = b.Email,
                     LogoUrl = b.LogoUrl,
                     OwnerLastName = b.Owner.LastName,
-                    OwnerName= b.Owner.FirstName,
+                    Description = b.Description,
+                    OwnerName = b.Owner.FirstName,
 
                 })
                 .ToListAsync();
+        }
+
+        public async Task<BarbershopViewDto?> GetBarbershopByIdAsync(int id)
+        {
+            var barbershop = await _context.Barbershops
+                .Select(b => new BarbershopViewDto
+                {
+                    Id = b.Id,
+                    Name = b.Name,
+                    Address = b.Address,
+                    Phone = b.Phone,
+                    Email = b.Email,
+                    LogoUrl = b.LogoUrl,
+                    OwnerLastName = b.Owner.LastName,
+                    Description = b.Description,
+                    OwnerName = b.Owner.FirstName,
+                })
+                .FirstOrDefaultAsync(b => b.Id == id);
+                
+
+            if (barbershop == null)
+            {
+                return null;
+            }
+
+            return barbershop;
         }
 
         public async Task<List<BarbershopViewDto>> GetBarbershopsByOwnerIdAsync(string ownerId)
@@ -61,10 +88,27 @@ namespace TrueBarber.Services
                     Phone = b.Phone,
                     Email = b.Email,
                     LogoUrl = b.LogoUrl,
+                    Description = b.Description,
                     OwnerLastName = b.Owner.LastName,
                     OwnerName = b.Owner.FirstName,
                 })
                 .ToListAsync();
+        }
+
+        public async Task<Barbershop?> UpdateBarbershopAsync(int id, BarbershopUpdateDto barbershopDto)
+        {
+            var  barbershop = await _context.Barbershops.FirstOrDefaultAsync(b => b.Id == id);
+            if (barbershop == null)
+            {
+                return null;
+            }
+            barbershop.Name = barbershopDto.Name;
+            barbershop.Description = barbershopDto.Description;
+            barbershop.Address = barbershopDto.Address;
+            barbershop.Phone = barbershopDto.Phone;
+            barbershop.Email = barbershopDto.Email;
+
+            return barbershop;
         }
     }
 }

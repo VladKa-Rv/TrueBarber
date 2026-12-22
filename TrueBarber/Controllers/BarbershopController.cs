@@ -10,7 +10,7 @@ namespace TrueBarber.Controllers
     [Route("api/[controller]")]
     public class BarbershopController : ControllerBase
     {
-        public readonly IBarbershopService _barbershopService;
+        private readonly IBarbershopService _barbershopService;
 
         public BarbershopController(IBarbershopService barbershopService)
         {
@@ -28,10 +28,6 @@ namespace TrueBarber.Controllers
             }
 
             var barbershop = await _barbershopService.CreateBarbershopAsync(barbershopDto, userId);
-            if (barbershop == null)
-            {
-                return BadRequest("Failed to create barbershop");
-            }
 
             return Ok("Barbershop created successfully");
         }
@@ -56,6 +52,29 @@ namespace TrueBarber.Controllers
 
             var barbershops = await _barbershopService.GetBarbershopsByOwnerIdAsync(ownerId);
             return Ok(barbershops);
+        }
+
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetBarbershopById(int id)
+        {
+            var barbershop = await _barbershopService.GetBarbershopByIdAsync(id);
+            if (barbershop == null)
+            {
+                return NotFound("Barbershop not found");
+            }
+            return Ok(barbershop);
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateBarbershop(int id, [FromBody] BarbershopUpdateDto barbershopDto)
+        {
+            var updatedBarbershop = await _barbershopService.UpdateBarbershopAsync(id, barbershopDto);
+            if (updatedBarbershop == null)
+            {
+                return NotFound("Barbershop not found");
+            }
+            return Ok(updatedBarbershop);
         }
     }
 }
