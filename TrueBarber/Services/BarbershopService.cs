@@ -14,7 +14,6 @@ namespace TrueBarber.Services
         {
             _context = context;
         }
-
         public async Task<Barbershop> CreateBarbershopAsync(BarbershopRegistrationDTO barbershopDto, string userId)
         {
             var barbershop = new Barbershop
@@ -22,7 +21,10 @@ namespace TrueBarber.Services
                 Name = barbershopDto.Name,
                 Address = barbershopDto.Address,
                 Phone = barbershopDto.Phone,
-                OwnerId = userId
+                OwnerId = userId,
+                Email = barbershopDto.Email,
+                Description = barbershopDto.Description,
+                LogoUrl = barbershopDto.LogoUrl,
             };
             _context.Barbershops.Add(barbershop);
             await _context.SaveChangesAsync();
@@ -41,9 +43,26 @@ namespace TrueBarber.Services
                     LogoUrl = b.LogoUrl,
                     OwnerLastName = b.Owner.LastName,
                     OwnerName= b.Owner.FirstName,
+
                 })
                 .ToListAsync();
+        }
 
+        public async Task<List<BarbershopViewDto>> GetBarbershopsByOwnerIdAsync(string ownerId)
+        {
+            return await _context.Barbershops
+                .Where(b => b.OwnerId == ownerId)
+                .Select(b => new BarbershopViewDto
+                {
+                    Name = b.Name,
+                    Address = b.Address,
+                    Phone = b.Phone,
+                    Email = b.Email,
+                    LogoUrl = b.LogoUrl,
+                    OwnerLastName = b.Owner.LastName,
+                    OwnerName = b.Owner.FirstName,
+                })
+                .ToListAsync();
         }
     }
 }

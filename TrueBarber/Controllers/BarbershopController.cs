@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using TrueBarber.DTOs.Barbershop;
 using TrueBarber.Interfaces;
@@ -16,6 +17,7 @@ namespace TrueBarber.Controllers
             _barbershopService = barbershopService;
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> CreateBarbershop([FromBody] BarbershopRegistrationDTO barbershopDto)
         {

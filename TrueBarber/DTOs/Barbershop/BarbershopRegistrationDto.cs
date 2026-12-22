@@ -19,7 +19,6 @@ namespace TrueBarber.DTOs.Barbershop
         public string? Email { get; set; } = string.Empty;
 
         public string? LogoUrl { get; set; } = string.Empty;
-        [Required]
-        public string OwnerId { get; set; } = string.Empty;
+        
     }
 }
