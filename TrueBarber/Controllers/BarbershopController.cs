@@ -42,5 +42,20 @@ namespace TrueBarber.Controllers
             var barbershops = await _barbershopService.GetAllBarbershopsAsync();
             return Ok(barbershops);
         }
+
+        [Authorize]
+        [HttpGet("owner")]
+        public async Task<IActionResult> GetBarbershopsByOwnerId()
+        {
+            var ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (ownerId == null)
+            {
+                return Unauthorized("User is not authenticated");
+            }
+
+            var barbershops = await _barbershopService.GetBarbershopsByOwnerIdAsync(ownerId);
+            return Ok(barbershops);
+        }
     }
 }

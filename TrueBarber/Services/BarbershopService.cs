@@ -36,6 +36,7 @@ namespace TrueBarber.Services
            return await _context.Barbershops
                 .Select(b => new BarbershopViewDto
                 {
+                    Id = b.Id,
                     Name = b.Name,
                     Address = b.Address,
                     Phone = b.Phone,
@@ -54,6 +55,7 @@ namespace TrueBarber.Services
                 .Where(b => b.OwnerId == ownerId)
                 .Select(b => new BarbershopViewDto
                 {
+                    Id = b.Id,
                     Name = b.Name,
                     Address = b.Address,
                     Phone = b.Phone,
