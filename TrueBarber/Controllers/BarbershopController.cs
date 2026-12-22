@@ -62,11 +62,11 @@ namespace TrueBarber.Controllers
             if (barbershop == null)
             {
                 return NotFound("Barbershop not found");
-            }
+            } 
             return Ok(barbershop);
         }
 
-        [HttpPut]
+        [HttpPatch("{id:int}")]
         public async Task<IActionResult> UpdateBarbershop(int id, [FromBody] BarbershopUpdateDto barbershopDto)
         {
             var updatedBarbershop = await _barbershopService.UpdateBarbershopAsync(id, barbershopDto);
@@ -74,7 +74,7 @@ namespace TrueBarber.Controllers
             {
                 return NotFound("Barbershop not found");
             }
-            return Ok(updatedBarbershop);
+            return Ok("Barbershop updated successfully");
         }
     }
 }

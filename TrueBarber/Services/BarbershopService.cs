@@ -102,12 +102,13 @@ namespace TrueBarber.Services
             {
                 return null;
             }
-            barbershop.Name = barbershopDto.Name;
-            barbershop.Description = barbershopDto.Description;
-            barbershop.Address = barbershopDto.Address;
-            barbershop.Phone = barbershopDto.Phone;
-            barbershop.Email = barbershopDto.Email;
+            barbershop.Name = barbershopDto.Name ?? barbershop.Name;
+            barbershop.Description = barbershopDto.Description ?? barbershop.Description;
+            barbershop.Address = barbershopDto.Address ?? barbershop.Address;
+            barbershop.Phone = barbershopDto.Phone ?? barbershop.Phone;
+            barbershop.Email = barbershopDto.Email ?? barbershop.Email;
 
+            await _context.SaveChangesAsync();
             return barbershop;
         }
     }

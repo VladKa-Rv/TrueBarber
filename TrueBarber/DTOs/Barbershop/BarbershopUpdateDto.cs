@@ -1,15 +1,16 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace TrueBarber.DTOs.Barbershop
+public class BarbershopUpdateDto
 {
-    public class BarbershopUpdateDto
-    {
-        public string? Name { get; set; } = null!;
-        public string? Description { get; set; } = null!;
-        public string? Address { get; set; } = null!;
-        [Phone]
-        public string? Phone { get; set; } = null!;
-        [EmailAddress]
-        public string? Email { get; set; } = null!;
-    }
+    public string? Name { get; set; }
+
+    public string? Description { get; set; }
+
+    public string? Address { get; set; }
+
+    [Phone]
+    public string? Phone { get; set; }
+
+    [EmailAddress]
+    public string? Email { get; set; }
 }
