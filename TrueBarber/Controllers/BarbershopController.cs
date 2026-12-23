@@ -32,6 +32,7 @@ namespace TrueBarber.Controllers
             return Ok("Barbershop created successfully");
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAllBarbershops()
         {
@@ -79,6 +80,22 @@ namespace TrueBarber.Controllers
                 return NotFound("Barbershop not found");
             }
             return Ok("Barbershop updated successfully");
+        }
+
+        [HttpPatch("{id:int}/status")]
+        public async Task<IActionResult> UpdateBarbershopStatus(int id, [FromBody] BarbershopStatusDto barbershopStatusDto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                return Unauthorized("User is not authenticated");
+            }
+            var result = await _barbershopService.UpdateBarbershopStatusAsync(id, barbershopStatusDto, userId);
+            if (!result)
+            {
+                return NotFound("Barbershop not found or you are not the owner");
+            }
+            return Ok("Barbershop status updated successfully");
         }
     }
 }

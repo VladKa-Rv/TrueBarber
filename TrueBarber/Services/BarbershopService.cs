@@ -111,5 +111,18 @@ namespace TrueBarber.Services
             await _context.SaveChangesAsync();
             return barbershop;
         }
+        public async Task<bool> UpdateBarbershopStatusAsync(int id, BarbershopStatusDto barbershopStatusDto, string userId)
+        {
+            var barbershop = await _context.Barbershops.FirstOrDefaultAsync(b => b.Id == id && b.OwnerId == userId);
+            if (barbershop == null)
+            {
+                return false;
+            }
+            barbershop.IsActive = barbershopStatusDto.isActive;
+            
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
+}
 }
