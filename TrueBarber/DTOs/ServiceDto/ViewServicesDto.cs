@@ -8,7 +8,7 @@ namespace TrueBarber.DTOs.ServiceDto
 
         public int BarbershopId { get; set; }
 
-        public Barbershop Barbershop { get; set; } = null!;
+        
 
         public string Name { get; set; } = string.Empty;
 

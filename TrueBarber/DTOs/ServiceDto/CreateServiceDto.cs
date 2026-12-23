@@ -5,9 +5,6 @@ namespace TrueBarber.DTOs.ServiceDto
 {
     public class CreateServiceDto
     {
-        public int Id { get; set; }
-        public int BarbershopId { get; set; }
-
         [Required]
         [MinLength(3, ErrorMessage = "Min Length - 3")]
         public string Name { get; set; } = string.Empty;

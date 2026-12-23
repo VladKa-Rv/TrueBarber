@@ -22,7 +22,7 @@ namespace TrueBarber.Controllers
         [HttpPost("{barbershopId:int}")]
         public async Task<IActionResult> CreateService([FromBody]CreateServiceDto serviceDto, int barbershopId) 
         {
-            var userId = User.FindFirstValue(ClaimsIdentity.DefaultIssuer);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (userId == null)
             {
                 return Unauthorized("User not uthorized");
