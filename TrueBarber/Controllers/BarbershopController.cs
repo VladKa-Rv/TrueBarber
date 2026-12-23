@@ -6,6 +6,7 @@ using TrueBarber.Interfaces;
 
 namespace TrueBarber.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class BarbershopController : ControllerBase
@@ -17,7 +18,6 @@ namespace TrueBarber.Controllers
             _barbershopService = barbershopService;
         }
 
-        [Authorize]
         [HttpPost]
         public async Task<IActionResult> CreateBarbershop([FromBody] BarbershopRegistrationDTO barbershopDto)
         {
@@ -39,7 +39,6 @@ namespace TrueBarber.Controllers
             return Ok(barbershops);
         }
 
-        [Authorize]
         [HttpGet("owner")]
         public async Task<IActionResult> GetBarbershopsByOwnerId()
         {
@@ -69,7 +68,12 @@ namespace TrueBarber.Controllers
         [HttpPatch("{id:int}")]
         public async Task<IActionResult> UpdateBarbershop(int id, [FromBody] BarbershopUpdateDto barbershopDto)
         {
-            var updatedBarbershop = await _barbershopService.UpdateBarbershopAsync(id, barbershopDto);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+            {
+                return Unauthorized("User is not authenticated");
+            }
+            var updatedBarbershop = await _barbershopService.UpdateBarbershopAsync(id, barbershopDto, userId);
             if (updatedBarbershop == null)
             {
                 return NotFound("Barbershop not found");

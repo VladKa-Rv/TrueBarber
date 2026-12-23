@@ -95,9 +95,9 @@ namespace TrueBarber.Services
                 .ToListAsync();
         }
 
-        public async Task<Barbershop?> UpdateBarbershopAsync(int id, BarbershopUpdateDto barbershopDto)
+        public async Task<Barbershop?> UpdateBarbershopAsync(int id, BarbershopUpdateDto barbershopDto, string userId)
         {
-            var  barbershop = await _context.Barbershops.FirstOrDefaultAsync(b => b.Id == id);
+            var  barbershop = await _context.Barbershops.FirstOrDefaultAsync(b => b.Id == id && b.OwnerId == userId);
             if (barbershop == null)
             {
                 return null;

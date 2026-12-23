@@ -9,6 +9,6 @@ namespace TrueBarber.Interfaces
         public Task<List<BarbershopViewDto>> GetAllBarbershopsAsync();
         public Task<List<BarbershopViewDto>> GetBarbershopsByOwnerIdAsync(string ownerId);
         public Task<BarbershopViewDto?> GetBarbershopByIdAsync(int id);
-        public Task<Barbershop?> UpdateBarbershopAsync(int id, BarbershopUpdateDto barbershopDto);
+        public Task<Barbershop?> UpdateBarbershopAsync(int id, BarbershopUpdateDto barbershopDto, string userId);
     }
 }
