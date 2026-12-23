@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using TrueBarber.DTOs.ServiceDto;
 using TrueBarber.Interfaces;
 
@@ -15,10 +17,17 @@ namespace TrueBarber.Controllers
             _service = service;
         }
 
-        [HttpPost("{id:barbershopId}")]
+
+        [Authorize]
+        [HttpPost("{barbershopId:int}")]
         public async Task<IActionResult> CreateService([FromBody]CreateServiceDto serviceDto, int barbershopId) 
         {
-            var result = await _service.CreateService(serviceDto, barbershopId);
+            var userId = User.FindFirstValue(ClaimsIdentity.DefaultIssuer);
+            if (userId == null)
+            {
+                return Unauthorized("User not uthorized");
+            }
+            var result = await _service.CreateService(serviceDto, barbershopId, userId);
             if (result == null)
             {
                 return BadRequest("Service not created");

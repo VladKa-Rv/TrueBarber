@@ -14,9 +14,9 @@ namespace TrueBarber.Services
         {
          _context = context;   
         }
-        public async Task<Service?> CreateService(CreateServiceDto serviceDto, int barbershopId)
+        public async Task<Service?> CreateService(CreateServiceDto serviceDto, int barbershopId, string userId)
         {
-            var barbersop = await _context.Barbershops.AnyAsync(b => b.Id == barbershopId);
+            var barbersop = await _context.Barbershops.AnyAsync(b => b.Id == barbershopId &&  b.OwnerId == userId);
             if (barbersop == false)
             {
                 return null;

@@ -5,7 +5,7 @@ namespace TrueBarber.Interfaces
 {
     public interface IServiceService
     {
-        public Task<Service?> CreateService(CreateServiceDto serviceDto, int id);
+        public Task<Service?> CreateService(CreateServiceDto serviceDto, int barbershopId, string userId );
 
         public Task<Service> UpdateService();
 
