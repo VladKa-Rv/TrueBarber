@@ -14,6 +14,8 @@ public class BarbershopViewDto
 
     public string? Email { get; set; }
 
+    public bool IsActive { get; set; } = true;
+
     public string? LogoUrl { get; set; }
 
     public string? OwnerName { get; set; }

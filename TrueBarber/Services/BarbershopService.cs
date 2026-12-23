@@ -45,6 +45,7 @@ namespace TrueBarber.Services
                     OwnerLastName = b.Owner.LastName,
                     Description = b.Description,
                     OwnerName = b.Owner.FirstName,
+                    IsActive = b.IsActive,
 
                 })
                 .ToListAsync();
@@ -64,6 +65,7 @@ namespace TrueBarber.Services
                     OwnerLastName = b.Owner.LastName,
                     Description = b.Description,
                     OwnerName = b.Owner.FirstName,
+                    IsActive = b.IsActive,
                 })
                 .FirstOrDefaultAsync(b => b.Id == id);
                 
@@ -91,6 +93,7 @@ namespace TrueBarber.Services
                     Description = b.Description,
                     OwnerLastName = b.Owner.LastName,
                     OwnerName = b.Owner.FirstName,
+                    IsActive = b.IsActive,
                 })
                 .ToListAsync();
         }
@@ -125,4 +128,4 @@ namespace TrueBarber.Services
         }
     }
 }
-}
+
