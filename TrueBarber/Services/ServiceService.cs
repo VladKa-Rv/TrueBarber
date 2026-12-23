@@ -1,4 +1,5 @@
-﻿using TrueBarber.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using TrueBarber.Data;
 using TrueBarber.DTOs.ServiceDto;
 using TrueBarber.Interfaces;
 using TrueBarber.Models;
@@ -13,11 +14,17 @@ namespace TrueBarber.Services
         {
          _context = context;   
         }
-        public async Task<Service> CreateService(CreateServiceDto serviceDto, int id)
+        public async Task<Service?> CreateService(CreateServiceDto serviceDto, int barbershopId)
         {
+            var barbersop = await _context.Barbershops.AnyAsync(b => b.Id == barbershopId);
+            if (barbersop == false)
+            {
+                return null;
+            }
+
             var service = new Service{
                 Name = serviceDto.Name,
-                BarbershopId = id,
+                BarbershopId = barbershopId,
                 Price = serviceDto.Price,
                 Description = serviceDto.Description,
                 DurationMinutes = serviceDto.DurationMinutes,

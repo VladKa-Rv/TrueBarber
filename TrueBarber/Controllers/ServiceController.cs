@@ -15,10 +15,10 @@ namespace TrueBarber.Controllers
             _service = service;
         }
 
-        [HttpPost("int:{id}")]
-        public async Task<IActionResult> CreateService([FromBody]CreateServiceDto serviceDto, int id) 
+        [HttpPost("{id:barbershopId}")]
+        public async Task<IActionResult> CreateService([FromBody]CreateServiceDto serviceDto, int barbershopId) 
         {
-            var result = await _service.CreateService(serviceDto, id);
+            var result = await _service.CreateService(serviceDto, barbershopId);
             if (result == null)
             {
                 return BadRequest("Service not created");
